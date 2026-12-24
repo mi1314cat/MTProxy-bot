@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram Proxy Manager Backend
+After=network-online.target telemt.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/tpm bot-run
+Restart=on-failure
+RestartSec=5
+User=root
+WorkingDirectory=/opt/tpm
+
+[Install]
+WantedBy=multi-user.target

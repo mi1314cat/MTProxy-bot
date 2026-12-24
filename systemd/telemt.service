@@ -1,0 +1,17 @@
+[Unit]
+Description=Telemt Proxy Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=telemt
+Group=telemt
+ExecStart=/opt/telemt-poc/telemt run -f /etc/telemt-poc/config.toml --data-path /opt/telemt-poc/data --log-file /opt/telemt-poc/data/telemt.log
+Restart=on-failure
+RestartSec=3
+WorkingDirectory=/opt/telemt-poc/data
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

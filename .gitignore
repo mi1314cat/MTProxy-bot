@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.log
+*.key
+*.pem
+.env
+.env.*
+credentials*
+*token*
+id_rsa*
+.DS_Store
+.vscode/
+.idea/
